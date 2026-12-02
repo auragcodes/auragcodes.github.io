@@ -4,42 +4,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vihan | Developer Portfolio</title>
+<title>Vihan's corner of the internet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #f5f4ef;
-  --paper: #fbfaf6;
-  --ink: #242721;
-  --muted: #777a70;
-  --green: #536b51;
-  --light-green: #e5e9df;
-  --line: #deded4;
-  --orange: #c47b4c;
-  --mono: "DM Mono", monospace;
-  --sans: "DM Sans", sans-serif;
-  --serif: "Playfair Display", serif;
+  --bg: #fafaf8;
+  --card: #ffffff;
+  --text: #252722;
+  --muted: #85877f;
+  --line: #eaeae5;
+  --accent: #647fbd;
+  --soft: #edf1fa;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
 }
 
 body {
   background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  line-height: 1.65;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: background .25s, color .25s;
+}
+
+body.dark {
+  --bg: #191b1c;
+  --card: #222526;
+  --text: #e9e9e3;
+  --muted: #999d98;
+  --line: #343738;
+  --accent: #a1b8ee;
+  --soft: #292f3c;
 }
 
 a {
@@ -49,742 +51,499 @@ a {
 
 button {
   font: inherit;
+  color: inherit;
 }
 
-.container {
-  width: min(1120px, calc(100% - 64px));
+.page {
+  width: min(720px, calc(100% - 40px));
   margin: auto;
 }
 
-.mono {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--green);
-  margin-bottom: 22px;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: var(--green);
-}
-
-/* Navigation */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(245, 244, 239, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav {
-  min-height: 76px;
+nav {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-family: var(--serif);
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--green);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-}
-
-.nav-links a {
-  font-size: 13px;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-
-.nav-links a:hover {
-  color: var(--green);
-}
-
-.nav-contact {
-  border: 1px solid var(--line);
-  padding: 9px 16px;
-  color: var(--ink) !important;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  font-size: 23px;
-  cursor: pointer;
-}
-
-/* Hero */
-
-.hero {
-  padding: 108px 0 94px;
-  display: grid;
-  grid-template-columns: 1.5fr 0.7fr;
-  gap: 65px;
-  align-items: center;
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(52px, 7vw, 88px);
-  line-height: 1.05;
-  letter-spacing: -3px;
-  max-width: 720px;
-}
-
-.hero h1 em {
-  color: var(--green);
-  font-weight: 500;
-}
-
-.hero-description {
-  max-width: 500px;
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  margin-top: 32px;
-}
-
-.primary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--green);
-  color: white;
-  padding: 13px 20px;
-  font-size: 13px;
-  transition: background 0.2s;
-}
-
-.primary-btn:hover {
-  background: #3f563e;
-}
-
-.text-link {
-  font-size: 13px;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 4px;
-}
-
-.hero-aside {
-  border-left: 1px solid var(--line);
-  padding-left: 28px;
-}
-
-.portrait-placeholder {
-  height: 235px;
-  background: #e8e8df;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #898d7f;
-  font-family: var(--serif);
-  font-size: 40px;
-  margin-bottom: 20px;
-}
-
-.hero-aside p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.availability {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 18px;
-  color: var(--green);
-}
-
-.availability span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #6c9566;
-}
-
-/* Introduction strip */
-
-.intro-strip {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 19px 0;
-}
-
-.strip-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  color: var(--muted);
-}
-
-/* General sections */
-
-section.content-section {
-  padding: 100px 0;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 42px;
-}
-
-.section-heading h2 {
-  font-family: var(--serif);
-  font-size: clamp(36px, 5vw, 51px);
-  font-weight: 500;
-  letter-spacing: -1.5px;
-}
-
-.section-heading p {
-  max-width: 290px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* Projects */
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 26px;
-}
-
-.project-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(35, 40, 30, 0.06);
-}
-
-.project-visual {
-  height: 240px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.visual-cleaner {
-  background: #e5e8df;
-}
-
-.visual-pulse {
-  background: #e8e4dd;
-}
-
-.visual-lab {
-  background: #e5e7e9;
-}
-
-.visual-placeholder {
-  background: #ebe4d9;
-}
-
-.terminal {
-  width: 78%;
-  background: #272d29;
-  padding: 20px;
-  color: #c8d6bd;
-  font-family: var(--mono);
-  font-size: 11px;
-  line-height: 2;
-  box-shadow: 8px 12px 30px rgba(0,0,0,0.12);
-  transform: rotate(-2deg);
-}
-
-.terminal .dim {
-  color: #7f9180;
-}
-
-.dashboard-preview {
-  width: 78%;
-  padding: 17px;
-  background: #faf9f5;
-  box-shadow: 8px 12px 30px rgba(0,0,0,0.09);
-  transform: rotate(2deg);
-}
-
-.dashboard-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  margin-bottom: 15px;
-}
-
-.dashboard-bars {
-  display: flex;
-  gap: 7px;
-  height: 90px;
-  align-items: end;
-  border-bottom: 1px solid var(--line);
-}
-
-.dashboard-bars span {
-  flex: 1;
-  background: #8c9d85;
-}
-
-.dashboard-bars span:nth-child(1) { height: 40%; }
-.dashboard-bars span:nth-child(2) { height: 75%; }
-.dashboard-bars span:nth-child(3) { height: 55%; }
-.dashboard-bars span:nth-child(4) { height: 90%; }
-.dashboard-bars span:nth-child(5) { height: 65%; }
-
-.project-visual .visual-label {
-  position: absolute;
-  bottom: 15px;
-  right: 17px;
-  color: rgba(30, 35, 30, 0.55);
-}
-
-.project-info {
-  padding: 24px;
-}
-
-.project-meta {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.project-info h3 {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 500;
-  margin-bottom: 9px;
-}
-
-.project-info > p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  min-height: 70px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 20px;
-}
-
-.tag {
-  border: 1px solid var(--line);
-  padding: 5px 9px;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.project-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  margin-top: 23px;
-  padding-top: 17px;
-}
-
-.project-bottom a {
-  font-size: 12px;
-  color: var(--green);
-}
-
-.project-bottom span {
-  color: var(--muted);
-}
-
-/* DevOps */
-
-.devops-section {
-  background: #e9ebe3;
-  padding: 90px 0;
-}
-
-.devops-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-  margin-bottom: 55px;
-}
-
-.devops-intro h2 {
-  font-family: var(--serif);
-  font-size: clamp(40px, 5vw, 58px);
-  font-weight: 500;
-  line-height: 1.12;
-}
-
-.devops-intro p {
-  color: #6c7267;
-  font-size: 14px;
-  max-width: 430px;
-  padding-top: 15px;
-}
-
-.devops-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #d2d7ca;
-  border-left: 1px solid #d2d7ca;
-}
-
-.devops-item {
-  padding: 29px;
-  border-right: 1px solid #d2d7ca;
-  border-bottom: 1px solid #d2d7ca;
-}
-
-.devops-item .number {
-  color: var(--green);
-  margin-bottom: 30px;
-}
-
-.devops-item h3 {
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 500;
-  margin-bottom: 9px;
-}
-
-.devops-item p {
-  font-size: 12px;
-  color: #74796e;
-  line-height: 1.8;
-}
-
-/* Skills */
-
-.skills-layout {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 90px;
-}
-
-.skills-description {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 330px;
-}
-
-.skill-group {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 20px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.skill-group:first-child {
-  border-top: 1px solid var(--line);
-}
-
-.skill-group h3 {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--green);
-  text-transform: uppercase;
-  padding-top: 5px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-list span {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  font-size: 12px;
-}
-
-/* About */
-
-.about-section {
-  background: var(--paper);
-}
-
-.about-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-}
-
-.about-copy {
-  font-family: var(--serif);
-  font-size: 25px;
-  line-height: 1.6;
-}
-
-.about-copy em {
-  color: var(--green);
-}
-
-.about-details p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 13px 0;
-  font-size: 12px;
-}
-
-.detail-row span:first-child {
-  color: var(--muted);
-}
-
-/* Learning log */
-
-.log-list {
-  border-top: 1px solid var(--line);
-}
-
-.log-entry {
-  display: grid;
-  grid-template-columns: 150px 1fr auto;
-  gap: 25px;
   align-items: center;
   padding: 23px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.log-entry h3 {
-  font-family: var(--serif);
-  font-size: 21px;
-  font-weight: 500;
+.brand {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -1px;
 }
 
-.log-entry p {
+.brand span {
+  color: var(--accent);
+}
+
+.nav_right {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.nav_right a {
   font-size: 12px;
   color: var(--muted);
 }
 
-.log-entry .log-status {
-  color: var(--green);
+.nav_right a:hover {
+  color: var(--accent);
 }
 
-/* Contact */
-
-.contact-section {
-  background: #292e28;
-  color: #f5f4ef;
-  padding: 90px 0;
+.theme_button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 50%;
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
 }
 
-.contact-section .eyebrow {
-  color: #b6c5a9;
+.intro {
+  padding: 62px 0 38px;
 }
 
-.contact-section .eyebrow::before {
-  background: #b6c5a9;
-}
-
-.contact-layout {
+.profile_row {
   display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 40px;
+  align-items: center;
+  gap: 19px;
+  margin-bottom: 24px;
 }
 
-.contact-layout h2 {
-  font-family: var(--serif);
-  font-size: clamp(45px, 6vw, 72px);
-  font-weight: 500;
-  line-height: 1.1;
+.avatar {
+  width: 72px;
+  height: 72px;
+  background: #e5e8dc;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  transform: rotate(-4deg);
+  color: #687c5d;
 }
 
-.contact-layout h2 em {
-  color: #a8bd9d;
+.profile_info h1 {
+  font-size: 23px;
+  letter-spacing: -1px;
 }
 
-.contact-layout p {
-  color: #b5baaf;
-  font-size: 13px;
+.profile_info p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.intro_text {
+  font-size: 14px;
+  max-width: 570px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.intro_text strong {
+  color: var(--text);
+}
+
+.socials {
+  display: flex;
+  gap: 18px;
   margin-top: 20px;
 }
 
-.contact-links {
+.socials a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status {
+  margin-top: 27px;
   display: flex;
-  flex-direction: column;
-  gap: 15px;
-  min-width: 190px;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.contact-links a {
-  font-size: 13px;
-  border-bottom: 1px solid #555d52;
-  padding-bottom: 10px;
-  color: #e5e8df;
+.status_dot {
+  width: 8px;
+  height: 8px;
+  background: #82aa79;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(130,170,121,.12);
 }
 
-footer {
-  background: #292e28;
-  border-top: 1px solid #454b42;
-  color: #a8aea3;
-  padding: 22px 0;
+.section {
+  margin-top: 48px;
 }
 
-.footer-content {
+.section_header {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
 }
 
-/* Responsive */
+.section_header h2 {
+  font-size: 15px;
+  letter-spacing: -.3px;
+}
 
-@media (max-width: 760px) {
-  .container {
-    width: min(100% - 36px, 600px);
+.section_header span {
+  color: var(--muted);
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+}
+
+.section_intro {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+/* Personal widgets */
+
+.widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.widget {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px;
+  min-height: 125px;
+}
+
+.widget_label {
+  font-family: "Space Mono", monospace;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.clock {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.widget_sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.working {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.working_icon {
+  font-size: 25px;
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+
+.working strong {
+  font-size: 12px;
+  display: block;
+}
+
+.working p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Projects */
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 16px;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: transform .2s, border-color .2s;
+}
+
+.project:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.project_art {
+  border-radius: 8px;
+  min-height: 115px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 32px;
+}
+
+.art_one {
+  background: #e9eee2;
+  color: #607c59;
+}
+
+.art_two {
+  background: #e8eafa;
+  color: #6375ae;
+}
+
+.art_three {
+  background: #f2e9dc;
+  color: #aa8058;
+}
+
+.art_four {
+  background: #e5ebec;
+  color: #557d83;
+}
+
+.project_info {
+  padding: 4px 0;
+}
+
+.project_top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.project_top h3 {
+  font-size: 14px;
+}
+
+.project_type {
+  color: var(--muted);
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+}
+
+.project_info p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 7px 0 11px;
+}
+
+.project_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project_tags span {
+  background: var(--soft);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 9px;
+}
+
+.project_link {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 10px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* Small interactive terminal */
+
+.terminal_widget {
+  background: #222825;
+  color: #d5dfd2;
+  border-radius: 12px;
+  padding: 17px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.terminal_top {
+  display: flex;
+  gap: 5px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #3b443e;
+  margin-bottom: 13px;
+}
+
+.terminal_top span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #82917c;
+}
+
+.terminal_output {
+  min-height: 68px;
+  line-height: 2;
+  color: #b6c8ad;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal_input {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.terminal_input span {
+  color: #8dbb7b;
+}
+
+.terminal_input input {
+  background: transparent;
+  color: white;
+  border: 0;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.terminal_hint {
+  color: #849087;
+  font-size: 9px;
+  margin-top: 12px;
+}
+
+/* Notes */
+
+.notes {
+  border-top: 1px solid var(--line);
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.note h3 {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.note time {
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* About */
+
+.about_box {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.about_box p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.about_box p + p {
+  margin-top: 13px;
+}
+
+.about_box strong {
+  color: var(--text);
+}
+
+/* Footer */
+
+footer {
+  margin-top: 65px;
+  border-top: 1px solid var(--line);
+  padding: 23px 0 35px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+footer a {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .page {
+    width: calc(100% - 30px);
   }
 
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    padding: 25px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 75px 0;
-    gap: 45px;
-  }
-
-  .hero-aside {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    padding: 25px 0 0;
-  }
-
-  .portrait-placeholder {
-    height: 180px;
-  }
-
-  .strip-content {
-    flex-wrap: wrap;
-    font-size: 10px;
-  }
-
-  section.content-section {
-    padding: 70px 0;
-  }
-
-  .section-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .devops-intro,
-  .skills-layout,
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .devops-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .skill-group {
-    grid-template-columns: 1fr;
+  .nav_right {
     gap: 12px;
   }
 
-  .log-entry {
-    grid-template-columns: 1fr;
-    gap: 6px;
+  .nav_right a {
+    font-size: 10px;
   }
 
-  .contact-layout {
-    flex-direction: column;
-    align-items: flex-start;
+  .intro {
+    padding-top: 45px;
   }
 
-  .footer-content {
+  .widgets {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project {
+    grid-template-columns: 85px 1fr;
+    gap: 12px;
+  }
+
+  .project_art {
+    min-height: 100px;
+  }
+
+  .project_type {
+    display: none;
+  }
+
+  footer {
     flex-direction: column;
   }
 }
 
-@media (max-width: 420px) {
-  .hero h1 {
-    font-size: 53px;
-  }
-
-  .devops-grid {
+@media (max-width: 370px) {
+  .widgets {
     grid-template-columns: 1fr;
   }
 
-  .hero-actions {
-    gap: 17px;
+  .nav_right {
+    gap: 8px;
   }
 }
 </style>
@@ -792,458 +551,300 @@ footer {
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a href="#" class="logo">vihan<span>.</span></a>
+<div class="page">
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+<nav>
+  <a href="#" class="brand">vihan<span>.</span></a>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#work">Projects</a>
-      <a href="#devops">DevOps</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#contact" class="nav-contact">Get in touch ↗</a>
-    </nav>
+  <div class="nav_right">
+    <a href="#projects">projects</a>
+    <a href="#notes">lab notes</a>
+    <a href="#about">about</a>
+    <button class="theme_button" id="theme" aria-label="Toggle theme">☾</button>
   </div>
-</header>
+</nav>
 
 <main>
 
-<section class="container hero">
-  <div>
-    <div class="eyebrow mono">Developer portfolio / 2026</div>
+<section class="intro">
 
-    <h1>Building things, <em>breaking things,</em> learning along the way.</h1>
-
-    <p class="hero-description">
-      Hey, I'm Vihan. A computer science student interested in software development, automation and the infrastructure that keeps applications running.
-      Currently exploring the world of DevOps, one project at a time.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#work" class="primary-btn">Explore my work ↗</a>
-      <a href="#about" class="text-link">A little about me</a>
+  <div class="profile_row">
+    <div class="avatar">V.</div>
+    <div class="profile_info">
+      <h1>Hey, I'm Vihan! 👋</h1>
+      <p>Computer science student · Developer · Curious human</p>
     </div>
   </div>
 
-  <aside class="hero-aside">
-    <div class="portrait-placeholder">V.</div>
-    <div class="mono">Currently based in India</div>
-    <p>Computer Science student at VIT AP University.</p>
-    <div class="availability mono"><span></span> Learning and building</div>
-  </aside>
+  <p class="intro_text">
+    I'm a student at <strong>VIT AP</strong> who enjoys building things, figuring out how software works and occasionally getting stuck debugging something at 2 AM.
+    <br><br>
+    Currently exploring software development and DevOps. I like working on practical projects, learning new tools and making things that are actually useful.
+  </p>
+
+  <div class="socials">
+    <a href="https://github.com/" target="_blank">GitHub ↗</a>
+    <a href="https://linkedin.com/" target="_blank">LinkedIn ↗</a>
+    <a href="mailto:vihan@vitap.ac.in">Email ↗</a>
+  </div>
+
+  <div class="status">
+    <span class="status_dot"></span>
+    Currently learning and building things
+  </div>
+
 </section>
 
-<div class="intro-strip">
-  <div class="container strip-content mono">
-    <span>Software development</span>
-    <span>DevOps & infrastructure</span>
-    <span>Automation</span>
-    <span>Problem solving</span>
-  </div>
-</div>
+<section class="widgets">
 
-<section class="container content-section" id="work">
-
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow mono">01 / Selected work</div>
-      <h2>Things I've built.</h2>
-    </div>
-    <p>A collection of personal projects, experiments and things I've learned by actually building them.</p>
+  <div class="widget">
+    <div class="widget_label">Local time</div>
+    <div class="clock" id="clock">10:30 PM</div>
+    <div class="widget_sub">India Standard Time 🇮🇳</div>
   </div>
 
-  <div class="projects-grid">
-
-    <article class="project-card">
-      <div class="project-visual visual-cleaner">
-        <div class="terminal">
-          <div class="dim">vihan@macbook ~ %</div>
-          $ python mac_cleaner.py<br>
-          Scanning directories...<br>
-          Found temporary files<br>
-          <span style="color:#a8c995">Cleanup completed ✓</span><br>
-          <span class="dim">Operation successful</span>
-        </div>
-        <span class="visual-label mono">PROJECT / 001</span>
-      </div>
-
-      <div class="project-info">
-        <div class="project-meta mono">
-          <span>01 / Utility</span>
-          <span>Python</span>
-        </div>
-        <h3>Mac Cleaner</h3>
-        <p>
-          A command line utility built to help clean unnecessary files and manage disk space on macOS. Focused on structured code, safe operations and making system maintenance easier.
-        </p>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">CLI</span>
-          <span class="tag">Dataclasses</span>
-          <span class="tag">Testing</span>
-        </div>
-        <div class="project-bottom">
-          <a href="https://github.com/" target="_blank">View repository ↗</a>
-          <span class="mono">Completed / Iterative</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div class="project-visual visual-pulse">
-        <div class="dashboard-preview">
-          <div class="dashboard-top">
-            <span>PulseCheck / Overview</span>
-            <span style="color:#718b68">● System active</span>
-          </div>
-          <div class="dashboard-bars">
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="mono" style="margin-top:12px;color:#777">MONITORING DASHBOARD</div>
-        </div>
-        <span class="visual-label mono">PROJECT / 002</span>
-      </div>
-
-      <div class="project-info">
-        <div class="project-meta mono">
-          <span>02 / Web application</span>
-          <span>Full stack</span>
-        </div>
-        <h3>PulseCheck</h3>
-        <p>
-          A monitoring application exploring how application health and system information can be presented through a central dashboard. Built as a full stack development project.
-        </p>
-        <div class="tags">
-          <span class="tag">TypeScript</span>
-          <span class="tag">Next.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">PostgreSQL</span>
-        </div>
-        <div class="project-bottom">
-          <a href="https://github.com/" target="_blank">View repository ↗</a>
-          <span class="mono">In development</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div class="project-visual visual-lab">
-        <div class="terminal" style="transform:rotate(1deg)">
-          <div class="dim">lab@linux ~ %</div>
-          $ docker ps<br>
-          CONTAINER ID&nbsp; STATUS<br>
-          <span style="color:#a8c995">app&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Running</span><br>
-          $ git status<br>
-          Working tree clean<br>
-          <span class="dim">Environment / Development</span>
-        </div>
-        <span class="visual-label mono">PROJECT / 003</span>
-      </div>
-
-      <div class="project-info">
-        <div class="project-meta mono">
-          <span>03 / Infrastructure</span>
-          <span>DevOps lab</span>
-        </div>
-        <h3>Containerized Application</h3>
-        <p>
-          A placeholder for a practical DevOps lab project. Document the application setup, Docker configuration, container lifecycle, deployment process and lessons learned here.
-        </p>
-        <div class="tags">
-          <span class="tag">Docker</span>
-          <span class="tag">Linux</span>
-          <span class="tag">Git</span>
-          <span class="tag">Deployment</span>
-        </div>
-        <div class="project-bottom">
-          <a href="https://github.com/" target="_blank">Add repository ↗</a>
-          <span class="mono">Placeholder</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div class="project-visual visual-placeholder">
-        <div style="text-align:center;color:#6d7465">
-          <div style="font-family:var(--serif);font-size:65px">04</div>
-          <div class="mono">Your next project goes here</div>
-        </div>
-        <span class="visual-label mono">PROJECT / 004</span>
-      </div>
-
-      <div class="project-info">
-        <div class="project-meta mono">
-          <span>04 / Experiment</span>
-          <span>Coming soon</span>
-        </div>
-        <h3>CI/CD Automation</h3>
-        <p>
-          Reserve this space for a project demonstrating automated testing, build workflows, continuous integration and application deployment using GitHub Actions.
-        </p>
-        <div class="tags">
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">CI/CD</span>
-          <span class="tag">Automation</span>
-        </div>
-        <div class="project-bottom">
-          <a href="#devops">Explore learning goals ↗</a>
-          <span class="mono">Placeholder</span>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section class="devops-section" id="devops">
-  <div class="container">
-    <div class="devops-intro">
+  <div class="widget">
+    <div class="widget_label">Currently working on</div>
+    <div class="working">
+      <div class="working_icon">⌘</div>
       <div>
-        <div class="eyebrow mono">02 / DevOps journey</div>
-        <h2>Understanding what happens beyond the code.</h2>
+        <strong>DevOps lab</strong>
+        <p>Learning by doing.</p>
       </div>
-      <p>
-        Writing code is only one part of building software. I'm interested in everything that happens after development, from version control and automated testing to containers, deployment and infrastructure management.
-        <br><br>
-        This section will grow as I work through my lab exercises and personal experiments.
-      </p>
-    </div>
-
-    <div class="devops-grid">
-      <article class="devops-item">
-        <div class="number mono">01 / Foundations</div>
-        <h3>Linux & Shell</h3>
-        <p>Command line workflows, file permissions, process management, shell scripting and system administration.</p>
-      </article>
-
-      <article class="devops-item">
-        <div class="number mono">02 / Version control</div>
-        <h3>Git & GitHub</h3>
-        <p>Repositories, branching, merging, collaboration workflows and maintaining clean development history.</p>
-      </article>
-
-      <article class="devops-item">
-        <div class="number mono">03 / Containers</div>
-        <h3>Docker</h3>
-        <p>Containerization, Dockerfiles, images, volumes, networking and reproducible environments.</p>
-      </article>
-
-      <article class="devops-item">
-        <div class="number mono">04 / Automation</div>
-        <h3>CI/CD</h3>
-        <p>Automated builds, test pipelines, deployment workflows and GitHub Actions.</p>
-      </article>
-
-      <article class="devops-item">
-        <div class="number mono">05 / Cloud</div>
-        <h3>Cloud computing</h3>
-        <p>Learning cloud infrastructure, hosting, deployment models and resource management.</p>
-      </article>
-
-      <article class="devops-item">
-        <div class="number mono">06 / Infrastructure</div>
-        <h3>Monitoring</h3>
-        <p>Application health, logging, metrics, troubleshooting and understanding system reliability.</p>
-      </article>
     </div>
   </div>
+
 </section>
 
-<section class="container content-section" id="skills">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow mono">03 / Toolkit</div>
-      <h2>Tools of the trade.</h2>
-    </div>
-    <p>A snapshot of technologies I've worked with or am currently exploring.</p>
+<section class="section" id="projects">
+
+  <div class="section_header">
+    <h2>Some things I've made ✳</h2>
+    <span>01 / PROJECTS</span>
   </div>
 
-  <div class="skills-layout">
-    <p class="skills-description">
-      I prefer learning tools through practical projects rather than collecting technologies for the sake of listing them.
-      <br><br>
-      The list will evolve as I gain more experience and build more substantial projects.
-    </p>
+  <p class="section_intro">A few experiments, tools and projects I've spent time building.</p>
 
-    <div>
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <div class="skill-list">
-          <span>Python</span>
-          <span>JavaScript</span>
-          <span>TypeScript</span>
-          <span>Java</span>
+  <div class="projects">
+
+    <article class="project">
+      <div class="project_art art_one">⌘</div>
+      <div class="project_info">
+        <div class="project_top">
+          <h3>mac-cleaner</h3>
+          <span class="project_type">UTILITY</span>
         </div>
+        <p>A Python command line utility for cleaning unnecessary files on macOS. Built with structured code and an emphasis on safe operations.</p>
+        <div class="project_tags">
+          <span>Python</span>
+          <span>CLI</span>
+          <span>Dataclasses</span>
+        </div>
+        <a class="project_link" href="https://github.com/" target="_blank">Source code ↗</a>
       </div>
+    </article>
 
-      <div class="skill-group">
-        <h3>Development</h3>
-        <div class="skill-list">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>React</span>
+    <article class="project">
+      <div class="project_art art_two">◉</div>
+      <div class="project_info">
+        <div class="project_top">
+          <h3>PulseCheck</h3>
+          <span class="project_type">WEB APP</span>
+        </div>
+        <p>A full stack monitoring application exploring system health and information through a central dashboard.</p>
+        <div class="project_tags">
+          <span>TypeScript</span>
           <span>Next.js</span>
-          <span>Node.js</span>
           <span>Express</span>
           <span>PostgreSQL</span>
         </div>
+        <a class="project_link" href="https://github.com/" target="_blank">Source code ↗</a>
       </div>
+    </article>
 
-      <div class="skill-group">
-        <h3>DevOps</h3>
-        <div class="skill-list">
-          <span>Git</span>
-          <span>GitHub</span>
+    <article class="project">
+      <div class="project_art art_three">⌁</div>
+      <div class="project_info">
+        <div class="project_top">
+          <h3>DevOps lab experiments</h3>
+          <span class="project_type">LAB WORK</span>
+        </div>
+        <p>A collection of practical experiments involving Linux, Git, Docker, automation and deployment.</p>
+        <div class="project_tags">
           <span>Linux</span>
           <span>Docker</span>
+          <span>Git</span>
+        </div>
+        <a class="project_link" href="#notes">Lab notes ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project_art art_four">✳</div>
+      <div class="project_info">
+        <div class="project_top">
+          <h3>Future experiment</h3>
+          <span class="project_type">COMING SOON</span>
+        </div>
+        <p>A space reserved for a CI/CD pipeline project using automated builds, tests and deployment.</p>
+        <div class="project_tags">
           <span>GitHub Actions</span>
           <span>CI/CD</span>
         </div>
+        <span class="project_link">Not started yet</span>
       </div>
-
-      <div class="skill-group">
-        <h3>Environment</h3>
-        <div class="skill-list">
-          <span>VS Code</span>
-          <span>macOS</span>
-          <span>Terminal</span>
-          <span>Postman</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="about-section content-section" id="about">
-  <div class="container">
-    <div class="section-heading">
-      <div>
-        <div class="eyebrow mono">04 / A little context</div>
-        <h2>Behind the keyboard.</h2>
-      </div>
-    </div>
-
-    <div class="about-layout">
-      <div class="about-copy">
-        I'm a computer science student who enjoys figuring out how things work, building useful tools and occasionally spending far too long fixing something that should have taken five minutes.
-        <br><br>
-        I'm particularly interested in <em>software engineering, automation and infrastructure.</em>
-      </div>
-
-      <div class="about-details">
-        <p>
-          Currently pursuing my undergraduate degree and using projects, coursework and experimentation to develop practical engineering skills.
-        </p>
-
-        <div class="detail-row">
-          <span>University</span>
-          <span>VIT AP University</span>
-        </div>
-        <div class="detail-row">
-          <span>Degree</span>
-          <span>Computer Science</span>
-        </div>
-        <div class="detail-row">
-          <span>Focus</span>
-          <span>Software & DevOps</span>
-        </div>
-        <div class="detail-row">
-          <span>Location</span>
-          <span>India</span>
-        </div>
-        <div class="detail-row">
-          <span>Current status</span>
-          <span>Learning & building</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="container content-section" id="journal">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow mono">05 / Development log</div>
-      <h2>Currently exploring.</h2>
-    </div>
-    <p>A small record of what I'm learning, experimenting with and trying to understand.</p>
-  </div>
-
-  <div class="log-list">
-    <article class="log-entry">
-      <span class="mono">01 / In progress</span>
-      <div>
-        <h3>Understanding Docker</h3>
-        <p>Containers, images and building consistent application environments.</p>
-      </div>
-      <span class="log-status mono">Learning ↗</span>
     </article>
 
-    <article class="log-entry">
-      <span class="mono">02 / Exploring</span>
-      <div>
-        <h3>Automating development workflows</h3>
-        <p>Exploring GitHub Actions and how automated pipelines fit into software development.</p>
-      </div>
-      <span class="log-status mono">Exploring ↗</span>
-    </article>
-
-    <article class="log-entry">
-      <span class="mono">03 / Upcoming</span>
-      <div>
-        <h3>Cloud deployment</h3>
-        <p>Learning how to deploy applications and manage their runtime environments.</p>
-      </div>
-      <span class="log-status mono">Planned ↗</span>
-    </article>
   </div>
+
 </section>
 
-<section class="contact-section" id="contact">
-  <div class="container">
-    <div class="eyebrow mono">06 / Get in touch</div>
+<section class="section">
 
-    <div class="contact-layout">
-      <div>
-        <h2>Have something<br>interesting in <em>mind?</em></h2>
-        <p>Always happy to connect, collaborate and discuss interesting projects.</p>
-      </div>
-
-      <div class="contact-links">
-        <a href="mailto:vihan@vitap.ac.in">Email me ↗</a>
-        <a href="https://github.com/" target="_blank">GitHub ↗</a>
-        <a href="https://linkedin.com/" target="_blank">LinkedIn ↗</a>
-      </div>
-    </div>
+  <div class="section_header">
+    <h2>Play around a little 🎮</h2>
+    <span>02 / INTERACTIVE</span>
   </div>
+
+  <div class="terminal_widget">
+    <div class="terminal_top">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="terminal_output" id="output">Welcome to vihan's little terminal.
+Type "help" to see what you can do.</div>
+
+    <form class="terminal_input" id="terminal">
+      <span>guest@vihan:~$</span>
+      <input id="command" autocomplete="off" placeholder="try typing help...">
+    </form>
+
+    <div class="terminal_hint">A tiny interactive corner. Nothing serious here.</div>
+  </div>
+
+</section>
+
+<section class="section" id="notes">
+
+  <div class="section_header">
+    <h2>Lab notebook 📓</h2>
+    <span>03 / LEARNING</span>
+  </div>
+
+  <p class="section_intro">Things I'm currently learning or experimenting with. I'll add actual notes as I go.</p>
+
+  <div class="notes">
+
+    <article class="note">
+      <div>
+        <h3>Getting comfortable with Docker</h3>
+        <p>Containers, images and application environments.</p>
+      </div>
+      <time>IN PROGRESS</time>
+    </article>
+
+    <article class="note">
+      <div>
+        <h3>Git and version control</h3>
+        <p>Branches, commits and collaborative workflows.</p>
+      </div>
+      <time>LEARNING</time>
+    </article>
+
+    <article class="note">
+      <div>
+        <h3>Building a CI/CD pipeline</h3>
+        <p>Automating builds and testing with GitHub Actions.</p>
+      </div>
+      <time>UP NEXT</time>
+    </article>
+
+  </div>
+
+</section>
+
+<section class="section" id="about">
+
+  <div class="section_header">
+    <h2>A little more about me</h2>
+    <span>04 / ABOUT</span>
+  </div>
+
+  <div class="about_box">
+    <p>
+      I'm currently pursuing Computer Science at <strong>VIT AP University</strong>.
+      Most of my learning happens through building projects, experimenting with technologies and trying to understand how things work under the hood.
+    </p>
+
+    <p>
+      Outside of coding, I enjoy 3D modelling, creative projects and exploring new ideas. I tend to learn best when I have something concrete to build.
+    </p>
+
+    <p>
+      This website is a little collection of what I've been working on. It will probably change quite a bit as I learn more.
+    </p>
+  </div>
+
 </section>
 
 </main>
 
 <footer>
-  <div class="container footer-content">
-    <span>© 2026 Vihan. Made with curiosity.</span>
-    <span class="mono">24BCE7229 / VIT AP</span>
-    <a href="#">Back to top ↑</a>
-  </div>
+  <span>Made by Vihan, with a questionable amount of coffee ☕</span>
+  <a href="mailto:vihan@vitap.ac.in">Say hello ↗</a>
 </footer>
 
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+</div>
 
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
-  menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
+<script>
+const themeButton = document.getElementById("theme");
+
+themeButton.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  themeButton.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.textContent = "☰";
-  });
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+const terminal = document.getElementById("terminal");
+const commandInput = document.getElementById("command");
+const output = document.getElementById("output");
+
+const commands = {
+  help: "Available commands: about, projects, skills, contact, clear",
+  about: "Hey! I'm Vihan, a CS student interested in development and DevOps.",
+  projects: "mac-cleaner | PulseCheck | DevOps lab experiments",
+  skills: "Python, TypeScript, JavaScript, React, Node.js, Git and more.",
+  contact: "Reach me at vihan@vitap.ac.in",
+  clear: ""
+};
+
+terminal.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const value = commandInput.value.trim().toLowerCase();
+
+  if (!value) return;
+
+  if (value === "clear") {
+    output.textContent = "";
+  } else {
+    output.textContent = commands[value] || "Command not found. Try help.";
+  }
+
+  commandInput.value = "";
 });
 </script>
 
